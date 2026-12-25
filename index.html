@@ -322,7 +322,6 @@ a[target="_blank"]::after { content: "\2197"; content: "\2197" / ""; margin-left
   font: 500 .68rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
 }
 .status--done { background: rgba(16, 185, 129, .16); color: var(--emerald-300); }
-.status--wip { border: 1px solid var(--border-strong); color: var(--emerald-200); }
 
 /* ---- Navbar ---- */
 .nav {
@@ -549,7 +548,7 @@ a[target="_blank"]::after { content: "\2197"; content: "\2197" / ""; margin-left
 .featured-grid { display: grid; gap: 1.5rem; }
 .feature { display: flex; flex-direction: column; }
 .feature-visual {
-  position: relative; height: 320px; overflow: hidden;
+  position: relative; isolation: isolate; container-type: inline-size; height: 180px; overflow: hidden;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; border-bottom: 1px solid var(--border);
   background:
     radial-gradient(circle at 50% 115%, rgba(16, 185, 129, .28), transparent 60%),
@@ -557,78 +556,46 @@ a[target="_blank"]::after { content: "\2197"; content: "\2197" / ""; margin-left
     linear-gradient(90deg, rgba(52, 211, 153, .06) 1px, transparent 1px) 0 0 / 28px 28px,
     var(--bg);
 }
-.feature-body { padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; flex: 1; }
+.feature-body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; min-width: 0; font-size: .875rem; line-height: 1.55; }
+.feature-body .kicker { font-size: .68rem; }
 .kicker { font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--emerald-400); }
-.feature-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
-.feature-sub { margin-top: .3rem; color: var(--emerald-200); font-size: .98rem; }
+.feature-title { font-size: 1.3rem; font-weight: 700; }
+.feature-sub { margin-top: .15rem; color: var(--emerald-200); font-size: .875rem; }
 .feature-body > p { color: var(--text-muted); }
-.feature-list { display: grid; gap: .7rem; }
-.feature-body .tags { margin-top: auto; padding-top: .5rem; }
-.feature-stack { padding-top: .9rem; border-top: 1px solid var(--border); font: 400 .8rem/1.6 var(--font-mono); color: var(--emerald-200); }
-.feature-stack span { display: block; margin-bottom: .2rem; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+.feature-list { display: grid; align-content: start; gap: .45rem 1.5rem; margin-top: .4rem; }
+.feature-list li { font-size: .875rem; }
+.feature-body .tags { gap: .35rem; margin-top: .25rem; }
+.feature-body .tag { padding: .2rem .6rem; font-size: .7rem; }
+.feature-stack { font: 400 .74rem/1.5 var(--font-mono); color: var(--emerald-200); }
+.feature-stack > span:first-child { margin-right: .6rem; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+.feature-list { padding-bottom: .85rem; border-bottom: 1px solid var(--border); }
+.feature-list .status { margin-left: 0; }
+.store-badges { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
+.store-badges a {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .95rem .5rem .75rem;
+  border: 1px solid var(--border-strong); border-radius: 12px; background: linear-gradient(160deg, rgba(16, 185, 129, .18), rgba(16, 185, 129, .04));
+  color: var(--text); font: 600 .84rem/1.2 var(--font-head); white-space: nowrap; transition: border-color .25s, background-color .25s, box-shadow .3s;
+}
+.store-badges a::after { content: none; }
+.store-badges a:hover { border-color: var(--emerald-400); background-color: rgba(16, 185, 129, .14); box-shadow: var(--glow); }
+.store-badges svg { width: 20px; height: 20px; color: var(--emerald-300); }
+.store-badges small { display: block; font: 400 .64rem/1.3 var(--font-body); color: var(--text-muted); }
 
-/* Decorama: module board */
-.fv-erp { display: grid; place-items: center; padding: 1.25rem; }
-.win {
-  width: min(100%, 390px); overflow: hidden;
-  background: rgba(4, 16, 12, .88); border: 1px solid var(--border-strong); border-radius: 12px;
-  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, .85), var(--glow);
+.fan { display: grid; place-items: center; }
+.fan img {
+  grid-area: 1 / 1; z-index: calc(1 - var(--s) * var(--s)); width: min(68cqw, 200px); height: auto;
+  border: 1px solid var(--border-strong); border-radius: 8px; box-shadow: 0 12px 26px -12px #000;
+  transform-origin: 50% 130%; transform: translateY(4%) rotate(calc(var(--s) * 11deg));
+  transition: transform .5s var(--ease-out);
 }
-.win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); font: 400 .7rem var(--font-mono); color: var(--text-dim); }
-.win-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(148, 179, 166, .3); }
-.win-bar span { margin-left: 8px; }
-.win-body { padding: 16px; }
-.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
-.pill {
-  position: relative; display: flex; align-items: center; gap: 7px; padding: 9px 10px;
-  border-radius: 10px; border: 1px solid var(--border-strong);
-  font: 500 .72rem/1.2 var(--font-mono); color: var(--text-muted);
+.feature-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+.feature-cta .ach-more {
+  margin-top: 0; min-height: 38px; padding: .5rem 1.1rem; border-radius: 999px;
+  background: var(--emerald-500); color: var(--bg);
+  font: 500 .85rem/1 var(--font-body); letter-spacing: 0; text-transform: none;
+  transition: background-color .25s, box-shadow .3s;
 }
-.pill svg { width: 14px; height: 14px; flex: none; }
-.pill--done { background: var(--emerald-500); border-color: var(--emerald-500); color: var(--bg); }
-.pill--wip { color: var(--emerald-300); }
-.pill--wip::after {
-  content: ''; position: absolute; inset: -1px; border-radius: inherit;
-  border: 1px solid var(--emerald-400); box-shadow: 0 0 14px rgba(52, 211, 153, .35);
-  animation: breathe 2.8s ease-in-out infinite;
-}
-.pill--wip:nth-child(5)::after { animation-delay: .5s; }
-.pill--wip:nth-child(6)::after { animation-delay: 1s; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 400 .68rem var(--font-mono); color: var(--text-dim); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 9px; height: 9px; border-radius: 3px; }
-.lg-done { background: var(--emerald-500); }
-.lg-wip { border: 1px solid var(--emerald-400); }
-
-/* PRE: phone + scanning QR */
-.fv-phone { display: flex; justify-content: center; }
-.phone {
-  position: relative; margin-top: 28px; width: 188px; height: 360px; padding: 14px;
-  border-radius: 30px; background: #061510; border: 1px solid var(--border-strong);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .85), 0 0 0 6px rgba(16, 185, 129, .06), var(--glow);
-}
-.phone-notch { width: 60px; height: 6px; margin: 2px auto 14px; border-radius: 6px; background: rgba(148, 179, 166, .25); }
-.phone-screen { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.ph-title { font: 600 .88rem/1.2 var(--font-head); }
-.ph-sub { margin: 3px 0 10px; font-size: .66rem; line-height: 1.3; color: var(--text-dim); }
-.qr { position: relative; padding: 9px; border-radius: 12px; background: var(--text); }
-.qr-code { position: relative; width: 121px; height: 121px; }
-.qr-grid { display: grid; grid-template-columns: repeat(11, 1fr); width: 100%; height: 100%; }
-.qr-grid i.on { background: var(--bg); border-radius: 1.5px; }
-.qr-finder {
-  position: absolute; width: 33px; height: 33px;
-  background: var(--bg); border: 4px solid var(--bg); box-shadow: inset 0 0 0 4px var(--text);
-  outline: 3px solid var(--text);
-}
-.qr-finder.f1 { top: 0; left: 0; }
-.qr-finder.f2 { top: 0; right: 0; }
-.qr-finder.f3 { bottom: 0; left: 0; }
-.qr-scan {
-  position: absolute; left: 3px; right: 3px; top: 9px; height: 2px; border-radius: 2px;
-  background: var(--emerald-400); box-shadow: 0 0 12px 3px rgba(52, 211, 153, .65);
-  animation: scan 2.4s ease-in-out infinite alternate;
-}
-.ph-btn { margin-top: 12px; padding: 7px 18px; border-radius: 999px; background: var(--emerald-500); color: var(--bg); font: 500 .68rem/1.2 var(--font-body); }
+.feature-cta .ach-more:hover { background: var(--emerald-400); box-shadow: var(--glow); }
 
 /* Athleonix wide card */
 .wide { display: grid; }
@@ -691,8 +658,32 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox-imgs { display: grid; gap: 1rem; margin-top: 1.25rem; }
 .lightbox-imgs img { width: 100%; height: auto; border-radius: 10px; }
 @media (min-width: 640px) { .lightbox-imgs { grid-template-columns: 1fr 1fr; } }
+.shots {
+  width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 45%, #0f3d2d, var(--bg) 75%);
+}
+html:has(.shots[open]) { overflow: hidden; }
+.shots .lightbox-body { display: flex; flex-direction: column; max-width: 1240px; height: 100%; margin: auto; }
+.shots-track { position: relative; flex: 1; min-height: 0; container-type: size; touch-action: pan-y; user-select: none; }
+.shots-track figure {
+  position: absolute; left: 50%; top: 55%; width: min(76cqw, 126cqh);
+  transform: translate(-50%, -50%) translate(calc(var(--k, 0) * 5%), calc(var(--k, 0) * -5%)) rotate(calc(var(--k, 0) * 3.5deg)) scale(calc(1 - var(--k, 0) * .05));
+  transition: transform .55s var(--ease-out), opacity .4s;
+}
+.shots-track figure.is-under { opacity: 0; }
+.shots-track figure.is-dealt { opacity: 0; transform: translate(-90%, -65%) rotate(-14deg) scale(.85); }
+.shots-track img { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 30px 60px -24px #000; }
+.shots-track figcaption { display: none; }
+.shots-nav { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 1rem; text-align: center; }
+.shots-cap { width: min(520px, 100%); min-height: 5.4rem; color: var(--text-muted); }
+.shots-cap strong { display: block; font-family: var(--font-head); color: var(--text); }
+.shots-count { display: block; margin-top: .25rem; font-size: .85rem; color: var(--text-dim); }
+.shots-arrow { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--emerald-300); transition: background-color .25s, color .25s; }
+.shots-arrow:hover { background: var(--emerald-500); color: var(--bg); }
+.shots-arrow svg { width: 20px; height: 20px; }
+::view-transition-group(shot-0), ::view-transition-group(shot-1), ::view-transition-group(shot-2) { animation-duration: .5s; animation-timing-function: var(--ease-out); }
 .has-cursor .lightbox, .has-cursor .lightbox * { cursor: auto; }
-.has-cursor .lightbox button { cursor: pointer; }
+.has-cursor .lightbox button, .has-cursor .shots-track img { cursor: pointer; }
 
 /* ---- Contact ---- */
 .contact-grid { display: grid; gap: clamp(1.5rem, 3vw, 2rem); }
@@ -801,8 +792,6 @@ textarea.field-input { min-height: 160px; }
 @keyframes blink    { 50% { opacity: 0; } }
 @keyframes marquee  { to { transform: translateX(-50%); } }
 @keyframes ping     { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
-@keyframes breathe  { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-@keyframes scan     { to { transform: translateY(121px); } }
 @keyframes spin     { to { transform: rotate(360deg); } }
 @keyframes ripple   { to { transform: scale(32); opacity: 0; } }
 @keyframes wheel    { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
@@ -822,6 +811,7 @@ textarea.field-input { min-height: 160px; }
     box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .8), var(--glow);
   }
   .glow-card:hover::before { opacity: 1; }
+  .feature:hover .fan img { transform: translateY(0) rotate(calc(var(--s) * 17deg)); }
   .glow-card.no-lift:hover { --lift: 0px; }
   .glow-card:hover .tag { color: var(--emerald-300); border-color: var(--border-strong); background: rgba(16, 185, 129, .12); }
   a.cp-row:hover { background: rgba(16, 185, 129, .07); }
@@ -836,6 +826,15 @@ textarea.field-input { min-height: 160px; }
   .skills-grid, .ach-grid { grid-template-columns: repeat(2, 1fr); }
   .skill-card:last-child { grid-column: span 2; }
 }
+@media (min-width: 640px) {
+  .feature { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; gap: .5rem 1.25rem; padding: 1.25rem; }
+  .feature-visual { grid-row: 1 / span 3; container-type: size; height: auto; min-height: 120px; border: 1px solid var(--border); border-radius: 12px; }
+  .feature-body { display: contents; }
+  .feature-body > * { grid-column: 1 / -1; }
+  .feature-body > .kicker, .feature-body > .kicker + div, .feature-body > .kicker + div + p { grid-column: 2 / -1; }
+  .feature-body .tags { grid-column: 1 / 3; align-self: center; }
+  .feature-body .feature-cta { grid-column: 3; align-self: center; }
+}
 @media (min-width: 900px) {
   .about-grid { grid-template-columns: 1.45fr 1fr; }
   .contact-grid { grid-template-columns: 1.35fr 1fr; }
@@ -844,8 +843,21 @@ textarea.field-input { min-height: 160px; }
 }
 @media (min-width: 1024px) {
   .skills-grid { grid-template-columns: repeat(3, 1fr); }
-  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature--lead { grid-column: 1 / -1; grid-template-columns: 300px minmax(0, 1fr) auto; }
+  .feature--lead .feature-visual { grid-row: 1 / span 6; }
+  .feature--lead .feature-body > * { grid-column: 2 / -1; }
+  .feature--lead .feature-body .tags { grid-column: 2; }
+  .feature--lead .feature-body .feature-cta { grid-column: 3; }
+  .feature--lead .feature-list { grid-template-columns: 1fr 1fr; }
+  .feature--lead .fan img { width: 76cqw; }
   .ach-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1200px) {
+  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature:not(.feature--lead) { grid-row: span 7; grid-template-rows: subgrid; }
+  .feature:not(.feature--lead) .store-badges { grid-row: 6; }
+  .feature:not(.feature--lead) .tags, .feature:not(.feature--lead) .feature-cta { grid-row: 7; }
+  .feature-list:has(+ .store-badges) { grid-row: 4 / span 2; }
 }
 @media (max-width: 900px) {
   .nav-links { display: none; }
@@ -861,9 +873,9 @@ textarea.field-input { min-height: 160px; }
 @media (max-width: 480px) {
   .nav-actions .btn { display: none; }
   .eyebrow { border-radius: 14px; }
-  .fv-erp { padding: .75rem; }
-  .win-body { padding: 12px; }
-  .pill { padding: 8px; gap: 6px; font-size: .68rem; }
+  .shots-track figure { width: 84cqw; }
+  .shots-nav { flex-wrap: wrap; }
+  .shots-cap { order: -1; }
 }
 @media (max-height: 700px) {
   .scroll-cue { display: none; }
@@ -876,7 +888,7 @@ textarea.field-input { min-height: 160px; }
     animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; transition-delay: 0s !important;
   }
-  .intro, .caret, .qr-scan, .scroll-cue { display: none; }
+  .intro, .caret, .scroll-cue { display: none; }
   .marquee-track { animation: none; }
 }
 </style>
@@ -968,7 +980,7 @@ textarea.field-input { min-height: 160px; }
     </div>
     <ul class="hero-stats" style="--in:5">
       <li class="stat"><span class="stat-num"><em>~</em><span data-count="150">150</span></span><span class="stat-label">Students taught / semester</span></li>
-      <li class="stat"><span class="stat-num"><span data-count="2">2</span></span><span class="stat-label">Client systems</span></li>
+      <li class="stat"><span class="stat-num"><span data-count="5">5</span></span><span class="stat-label">Client projects</span></li>
       <li class="stat"><span class="stat-num"><span data-count="4">4</span><em>×</em></span><span class="stat-label">African Champion</span></li>
       <li class="stat"><span class="stat-num"><span data-count="1">1</span></span><span class="stat-label">Guinness World Record</span></li>
     </ul>
@@ -1038,7 +1050,7 @@ textarea.field-input { min-height: 160px; }
           <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
           <h3>Databases</h3><span class="skill-num" aria-hidden="true">03</span>
         </div>
-        <ul class="tags"><li class="tag">Cloud Firestore</li><li class="tag">Oracle SQL</li><li class="tag">MySQL (phpMyAdmin)</li><li class="tag">MS Access</li><li class="tag">Database Administration</li></ul>
+        <ul class="tags"><li class="tag">Cloud Firestore</li><li class="tag">PostgreSQL (Supabase)</li><li class="tag">Oracle SQL</li><li class="tag">MySQL (phpMyAdmin)</li><li class="tag">MS Access</li><li class="tag">Database Administration</li></ul>
       </article>
       <article class="skill-card glow-card">
         <div class="skill-head">
@@ -1079,8 +1091,11 @@ textarea.field-input { min-height: 160px; }
           <p class="tl-org">Clixsys · Smart Home Automation &amp; IoT Integration · Cairo</p>
           <ul class="tl-points">
             <li>Develop custom software for Clixsys clients, from requirements and system design to delivery.</li>
-            <li><strong>Decorama ERP:</strong> Building a complete ERP system for a blinds manufacturer and retailer, along with a website and mobile app for its users. Delivered the Inventory and Field Service modules; currently developing the Sales/CRM, Manufacturing and HR modules.</li>
-            <li><strong>PRE Group Residents App:</strong> Developing a residential compound app that lets residents issue guest invitations with secure, gate-scannable QR codes, and extending it with a guest arrival web experience.</li>
+            <li><strong>Decorama ERP:</strong> Built a complete ERP system for a blinds manufacturer and retailer, along with a website and mobile app for its users. Delivered the Inventory, Field Service, Sales/CRM, Purchasing, Manufacturing, Finance and HR modules.</li>
+            <li><strong>Decorama Website:</strong> Redesigned the online store and built its Visual Studio, where customers see a fabric on their window before ordering.</li>
+            <li><strong>BW Station:</strong> Built the Full Inspection service for a car service center: an offline-first inspection in the Flutter app, with a live bilingual report on the web.</li>
+            <li><strong>Orange Pharmacies:</strong> Redesigned the website in English and Arabic, with a map-based branch finder.</li>
+            <li><strong>PRE Group Residents App:</strong> Developed a residential compound app that lets residents issue guest invitations with secure, gate-scannable QR codes, and extended it with a guest arrival web experience.</li>
           </ul>
         </div>
       </article>
@@ -1167,7 +1182,7 @@ textarea.field-input { min-height: 160px; }
     <header class="section-head">
       <span class="label" aria-hidden="true" data-type>// 04 — Projects</span>
       <h2 class="section-title reveal" id="projects-title">Selected work</h2>
-      <p class="section-intro reveal" style="--d:1">Client systems I'm building at Clixsys, my graduation project, and other academic and additional projects.</p>
+      <p class="section-intro reveal" style="--d:1">Client systems I've built at Clixsys, my graduation project, and other academic and additional projects. Use the button on a project to see its pictures.</p>
     </header>
 
     <!-- Featured: professional work -->
@@ -1175,24 +1190,18 @@ textarea.field-input { min-height: 160px; }
       <h3>Professional work</h3>
       <p>Clixsys · Client projects</p>
     </div>
+    <svg style="display:none" aria-hidden="true">
+      <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM2.5 12h19M12 2.5c3 2.6 4 6 4 9.5s-1 6.9-4 9.5c-3-2.6-4-6-4-9.5s1-6.9 4-9.5z"/></symbol>
+    </svg>
     <div class="featured-grid">
 
-      <article class="feature glow-card tilt reveal" data-tilt="3">
-        <div class="feature-visual fv-erp" aria-hidden="true">
-          <div class="win">
-            <div class="win-bar"><i></i><i></i><i></i><span>decorama-erp / modules</span></div>
-            <div class="win-body">
-              <div class="modules">
-                <span class="pill pill--done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Inventory</span>
-                <span class="pill pill--done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Field Service</span>
-                <span class="pill">Website &amp; App</span>
-                <span class="pill pill--wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Sales/CRM</span>
-                <span class="pill pill--wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>Manufacturing</span>
-                <span class="pill pill--wip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18 2v4h-4M6 22v-4h4"/></svg>HR</span>
-              </div>
-              <div class="legend"><span><i class="lg-done"></i>Delivered</span><span><i class="lg-wip"></i>In progress</span></div>
-            </div>
-          </div>
+      <article class="feature feature--lead glow-card tilt reveal" data-tilt="2">
+        <div class="feature-visual fan" aria-hidden="true">
+          <img style="--s:0" src="work/erp-signin.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:-1" src="work/erp-fleet.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:1" src="work/erp-plate.webp" width="1600" height="1000" loading="lazy" alt="">
         </div>
         <div class="feature-body">
           <p class="kicker">Clixsys · Client Project</p>
@@ -1200,35 +1209,74 @@ textarea.field-input { min-height: 160px; }
             <h4 class="feature-title">Decorama ERP</h4>
             <p class="feature-sub">Enterprise Resource Planning System</p>
           </div>
-          <p>An end-to-end ERP for Decorama, a company that manufactures and sells blinds, together with a website and mobile app for its users, all connected to one integrated platform.</p>
+          <p>An end-to-end ERP for Decorama, a company that manufactures and sells blinds. One platform, in English and Arabic, takes an order from the first lead to the installed blind.</p>
           <ul class="feature-list">
             <li><strong>Inventory Management:</strong> tracks materials and finished products across the business. <span class="status status--done">Delivered</span></li>
             <li><strong>Field Service Management:</strong> plans, assigns and tracks on-site service jobs. <span class="status status--done">Delivered</span></li>
-            <li><strong>User Website &amp; Mobile App:</strong> give Decorama's users direct access to the system.</li>
-            <li><strong>Ongoing expansion:</strong> Sales/CRM, Manufacturing and HR modules. <span class="status status--wip">In progress</span></li>
+            <li><strong>Sales/CRM, Purchasing, Manufacturing, Finance and HR:</strong> from quotations and production orders to invoices and payroll. <span class="status status--done">Delivered</span></li>
+            <li><strong>Access control:</strong> each person sees only the tabs, columns and actions their role allows, enforced by database security rules.</li>
           </ul>
-          <p class="feature-stack"><span>Stack</span>React · JavaScript · Firebase (Firestore, Auth, Cloud Functions, Storage, Hosting) · Node.js · TypeScript (website)</p>
-          <ul class="tags" aria-label="Tags"><li class="tag">ERP</li><li class="tag">Inventory</li><li class="tag">Field Service</li><li class="tag">Web</li><li class="tag">Mobile</li><li class="tag">Clixsys</li></ul>
+          <p class="feature-stack"><span>Stack</span>React · JavaScript · Firebase (Firestore, Auth, Cloud Functions, Storage, Hosting) · Node.js</p>
+          <ul class="tags" aria-label="Tags"><li class="tag">ERP</li><li class="tag">Inventory</li><li class="tag">Field Service</li><li class="tag">CRM</li><li class="tag">Manufacturing</li><li class="tag">Finance</li><li class="tag">HR</li></ul>
+          <div class="feature-cta"><button type="button" class="ach-more" aria-haspopup="dialog" aria-controls="shots-erp">Show 10 pictures<span class="sr-only"> of Decorama ERP</span></button></div>
         </div>
       </article>
 
       <article class="feature glow-card tilt reveal" data-tilt="3" style="--d:1">
-        <div class="feature-visual fv-phone" aria-hidden="true">
-          <div class="phone">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <p class="ph-title">Guest invitation</p>
-              <p class="ph-sub">Scan this code at the gate</p>
-              <div class="qr">
-                <div class="qr-code">
-                  <div class="qr-grid"></div>
-                  <span class="qr-finder f1"></span><span class="qr-finder f2"></span><span class="qr-finder f3"></span>
-                </div>
-                <span class="qr-scan"></span>
-              </div>
-              <span class="ph-btn">Share invite</span>
-            </div>
+        <div class="feature-visual fan" aria-hidden="true">
+          <img style="--s:0" src="work/web-home.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:-1" src="work/web-studio.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:1" src="work/web-ready-made.webp" width="1600" height="1000" loading="lazy" alt="">
+        </div>
+        <div class="feature-body">
+          <p class="kicker">Clixsys · Client Project</p>
+          <div>
+            <h4 class="feature-title">Decorama Website</h4>
+            <p class="feature-sub">Online Store &amp; Blinds Visualizer</p>
           </div>
+          <p>The online store for Decorama's blinds, in English and Arabic. I redesigned it and built its Visual Studio and ready-made store.</p>
+          <ul class="feature-list">
+            <li><strong>Visual Studio:</strong> customers see a fabric on a window, or on a photo of their own room, before they order.</li>
+            <li><strong>Ready-made store:</strong> in-stock blinds by size and price, managed from the admin dashboard.</li>
+            <li><strong>Faster loading:</strong> cut the main JavaScript bundle from 366 KB to 263 KB gzipped.</li>
+          </ul>
+          <p class="feature-stack"><span>Stack</span>React · TypeScript · Firebase</p>
+          <p class="store-badges"><a href="https://deco-blinds.web.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg><span><small>Visit the</small> Live site<span class="sr-only"> for Decorama Website (opens in a new tab)</span></span></a><a href="https://apps.apple.com/eg/app/decorama-blinds/id6756112329" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store<span class="sr-only"> for Decorama Website (opens in a new tab)</span></span></a><a href="https://play.google.com/store/apps/details?id=com.clixsys.decorama" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play<span class="sr-only"> for Decorama Website (opens in a new tab)</span></span></a></p>
+          <ul class="tags" aria-label="Tags"><li class="tag">Web</li><li class="tag">E-commerce</li><li class="tag">UI Design</li><li class="tag">English/Arabic</li></ul>
+          <div class="feature-cta"><button type="button" class="ach-more" aria-haspopup="dialog" aria-controls="shots-web">Show 4 pictures<span class="sr-only"> of Decorama Website</span></button></div>
+        </div>
+      </article>
+
+      <article class="feature glow-card tilt reveal" data-tilt="3">
+        <div class="feature-visual fan" aria-hidden="true">
+          <img style="--s:0" src="work/bw-app.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:-1" src="work/bw-home.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:1" src="work/bw-visit.webp" width="1600" height="1000" loading="lazy" alt="">
+        </div>
+        <div class="feature-body">
+          <p class="kicker">Clixsys · Client Project</p>
+          <div>
+            <h4 class="feature-title">BW Station</h4>
+            <p class="feature-sub">Car Service App &amp; Workshop Dashboard</p>
+          </div>
+          <p>A booking app and workshop dashboard for a BMW and MINI service center. In this team project I built the Full Inspection service, from the database to the printed report.</p>
+          <ul class="feature-list">
+            <li><strong>Inspection in the app:</strong> 110 parts over nine pages, saved on the phone when offline and synced later.</li>
+            <li><strong>Live report:</strong> a printable report in English and Arabic that updates while the inspector works.</li>
+            <li><strong>Booking rules:</strong> price and duration depend on the customer's car, with capacity and opening hours.</li>
+          </ul>
+          <p class="feature-stack"><span>Stack</span>Flutter · Supabase (PostgreSQL) · React</p>
+          <p class="store-badges"><a href="https://apps.apple.com/eg/app/bw-station/id6801474680" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store<span class="sr-only"> for BW Station (opens in a new tab)</span></span></a><a href="https://play.google.com/store/apps/details?id=com.clixsys.bw" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play<span class="sr-only"> for BW Station (opens in a new tab)</span></span></a></p>
+          <ul class="tags" aria-label="Tags"><li class="tag">Mobile</li><li class="tag">Web</li><li class="tag">Offline-first</li><li class="tag">English/Arabic</li></ul>
+          <div class="feature-cta"><button type="button" class="ach-more" aria-haspopup="dialog" aria-controls="shots-bw">Show 9 pictures<span class="sr-only"> of BW Station</span></button></div>
+        </div>
+      </article>
+
+      <article class="feature glow-card tilt reveal" data-tilt="3" style="--d:1">
+        <div class="feature-visual fan" aria-hidden="true">
+          <img style="--s:0" src="work/pre-home.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:-1" src="work/pre-bookings.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:1" src="work/pre-orders.webp" width="1600" height="1000" loading="lazy" alt="">
         </div>
         <div class="feature-body">
           <p class="kicker">Clixsys · Client Project</p>
@@ -1239,15 +1287,131 @@ textarea.field-input { min-height: 160px; }
           <p>A residents app for PRE Group's residential compounds that digitizes visitor access and improves gate security.</p>
           <ul class="feature-list">
             <li><strong>Guest Invitations:</strong> residents send invitations with a personalized message and a unique QR code that guests scan at the compound gate.</li>
-            <li><strong>Guest Arrival Website:</strong> a linked web page showing the compound's location on Google Maps, the gate QR code, and an interactive 3D compound map that guides guests to the resident's unit. <span class="status status--wip">In progress</span></li>
+            <li><strong>Guest Arrival Website:</strong> a linked web page showing the compound's location on Google Maps, the gate QR code, and an interactive 3D compound map that guides guests to the resident's unit.</li>
           </ul>
           <!-- TODO: add tech stack (PRE Group Residents App); its repo is private and not cloned on this machine.
                Then add: <p class="feature-stack"><span>Stack</span>…</p> -->
-
+          <p class="store-badges"><a href="https://apps.apple.com/eg/app/pre-group/id6753228947" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store<span class="sr-only"> for PRE Group Residents App (opens in a new tab)</span></span></a><a href="https://play.google.com/store/apps/details?id=com.pregroup.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play<span class="sr-only"> for PRE Group Residents App (opens in a new tab)</span></span></a></p>
           <ul class="tags" aria-label="Tags"><li class="tag">Mobile</li><li class="tag">QR Access</li><li class="tag">Web</li><li class="tag">Maps</li><li class="tag">Clixsys</li></ul>
+          <div class="feature-cta"><button type="button" class="ach-more" aria-haspopup="dialog" aria-controls="shots-pre">Show 3 pictures<span class="sr-only"> of PRE Group Residents App</span></button></div>
+        </div>
+      </article>
+
+      <article class="feature glow-card tilt reveal" data-tilt="3">
+        <div class="feature-visual fan" aria-hidden="true">
+          <img style="--s:0" src="work/orange-home.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:-1" src="work/orange-branches.webp" width="1600" height="1000" loading="lazy" alt="">
+          <img style="--s:1" src="work/orange-services.webp" width="1600" height="1000" loading="lazy" alt="">
+        </div>
+        <div class="feature-body">
+          <p class="kicker">Clixsys · Client Project</p>
+          <div>
+            <h4 class="feature-title">Orange Pharmacies</h4>
+            <p class="feature-sub">Website Redesign</p>
+          </div>
+          <p>A complete redesign of the website of Orange Pharmacies, a pharmacy network across Egypt.</p>
+          <ul class="feature-list">
+            <li><strong>Branch finder:</strong> search hundreds of pharmacies by name, governorate or area, on a map.</li>
+            <li><strong>English and Arabic:</strong> every page has a full right-to-left version.</li>
+            <li><strong>Design system:</strong> shared colors, type and components, with lighter images.</li>
+          </ul>
+          <p class="feature-stack"><span>Stack</span>React · JavaScript · Mapbox</p>
+          <p class="store-badges"><a href="https://apps.apple.com/eg/app/orange-pharmacies/id6746263361" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store<span class="sr-only"> for Orange Pharmacies (opens in a new tab)</span></span></a><a href="https://play.google.com/store/apps/details?id=org.clixsys.orange" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play<span class="sr-only"> for Orange Pharmacies (opens in a new tab)</span></span></a></p>
+          <ul class="tags" aria-label="Tags"><li class="tag">Web</li><li class="tag">UI Design</li><li class="tag">Maps</li><li class="tag">English/Arabic</li></ul>
+          <div class="feature-cta"><button type="button" class="ach-more" aria-haspopup="dialog" aria-controls="shots-orange">Show 4 pictures<span class="sr-only"> of Orange Pharmacies</span></button></div>
         </div>
       </article>
     </div>
+    <dialog class="lightbox shots" id="shots-erp" aria-labelledby="shots-erp-title"><div class="lightbox-body">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="shots-erp-title">Decorama ERP</h3>
+          <p class="lightbox-sub">The real system, shown with demo data</p>
+        </div>
+        <form method="dialog"><button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <div class="shots-track" role="group" aria-label="Decorama ERP screenshots">
+        <figure><img src="work/erp-signin.webp" width="1600" height="1000" loading="lazy" alt="ERP sign-in page with soft stripes of sunlight falling across a beige background"><figcaption><strong>Sign-in.</strong> Sunlight through a blind, with stripes that slowly follow the pointer.</figcaption></figure>
+        <figure><img src="work/erp-fleet.webp" width="1600" height="1000" loading="lazy" alt="ERP fleet page with a card per vehicle, each showing its Egyptian number plate, driver and jobs done today"><figcaption><strong>Fleet.</strong> Every vehicle with its number plate drawn like the real Egyptian one, its driver and its jobs today.</figcaption></figure>
+        <figure><img src="work/erp-plate.webp" width="1600" height="1000" loading="lazy" alt="Edit vehicle form with the plate entered as four digits and three separate Arabic letter boxes"><figcaption><strong>Number plate entry.</strong> The boxes follow the plate itself: digits on the left, Arabic letters on the right.</figcaption></figure>
+        <figure><img src="work/erp-dark.webp" width="1600" height="1000" loading="lazy" alt="ERP sales dashboard in dark mode with totals, a quoted versus ordered chart and quotations by status"><figcaption><strong>Dark mode.</strong> The whole system in light or dark, or matching the device.</figcaption></figure>
+        <figure><img src="work/erp-sales.webp" width="1600" height="1000" loading="lazy" alt="ERP sales dashboard with quotation and order totals, a quoted versus ordered chart and quotations by status"><figcaption><strong>Sales dashboard.</strong> Quotations, orders and conversion, updated live.</figcaption></figure>
+        <figure><img src="work/erp-inventory.webp" width="1600" height="1000" loading="lazy" alt="ERP items and stock table with quantities per location, value and stock status"><figcaption><strong>Items &amp; stock.</strong> Quantities in every store and on the production floor, with low-stock alerts.</figcaption></figure>
+        <figure><img src="work/erp-calendar.webp" width="1600" height="1000" loading="lazy" alt="ERP field service calendar for December with bookings coloured by status"><figcaption><strong>Field service calendar.</strong> Installations, deliveries and measurements by day and status.</figcaption></figure>
+        <figure><img src="work/erp-leads.webp" width="1600" height="1000" loading="lazy" alt="ERP leads board with columns from New to Negotiation"><figcaption><strong>Leads &amp; pipeline.</strong> Every lead from first contact to order.</figcaption></figure>
+        <figure><img src="work/erp-tracking.webp" width="1600" height="1000" loading="lazy" alt="ERP order tracking table showing the current stage and progress of each order"><figcaption><strong>Order tracking.</strong> Where each order is now, and which team has it.</figcaption></figure>
+        <figure><img src="work/erp-planning.webp" width="1600" height="1000" loading="lazy" alt="ERP production planning page with queues per station and orders by due date"><figcaption><strong>Production planning.</strong> Station queues, due dates and material shortages.</figcaption></figure>
+      </div>
+      <div class="shots-nav"></div>
+    </div></dialog>
+    <dialog class="lightbox shots" id="shots-web" aria-labelledby="shots-web-title"><div class="lightbox-body">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="shots-web-title">Decorama Website</h3>
+          <p class="lightbox-sub">The live store at deco-blinds.web.app</p>
+        </div>
+        <form method="dialog"><button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <div class="shots-track" role="group" aria-label="Decorama Website screenshots">
+        <figure><img src="work/web-home.webp" width="1600" height="1000" loading="lazy" alt="Decorama website home page with a zebra blind on a large window"><figcaption><strong>Home.</strong> The storefront, in English and Arabic.</figcaption></figure>
+        <figure><img src="work/web-studio.webp" width="1600" height="1000" loading="lazy" alt="Visual Studio page showing a zebra blind placed on a living room window with product, collection and colour choices"><figcaption><strong>Visual Studio.</strong> Try a fabric on a window, size it with the sliders, then order that look.</figcaption></figure>
+        <figure><img src="work/web-ready-made.webp" width="1600" height="1000" loading="lazy" alt="Ready-made page with in-stock blinds"><figcaption><strong>Ready-made.</strong> In-stock blinds in standard sizes.</figcaption></figure>
+        <figure><img src="work/web-automation.webp" width="1600" height="1000" loading="lazy" alt="Automation page introducing motorized blinds"><figcaption><strong>Automation.</strong> A guide to motorized blinds and which motor fits.</figcaption></figure>
+      </div>
+      <div class="shots-nav"></div>
+    </div></dialog>
+    <dialog class="lightbox shots" id="shots-bw" aria-labelledby="shots-bw-title"><div class="lightbox-body">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="shots-bw-title">BW Station</h3>
+          <p class="lightbox-sub">App store screens, then the app and the inspection with demo data</p>
+        </div>
+        <form method="dialog"><button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <div class="shots-track" role="group" aria-label="BW Station screenshots">
+        <figure><img src="work/bw-app.webp" width="1600" height="1000" loading="lazy" alt="Three BW Station app screens: welcome, services and a booking timeline"><figcaption><strong>Customer app.</strong> Bookings, services and a live timeline for every visit.</figcaption></figure>
+        <figure><img src="work/bw-home.webp" width="1600" height="1000" loading="lazy" alt="Three customer screens: the service menu with prices, a home page with the car and today's visit, and the page of a BMW X3"><figcaption><strong>Customer home.</strong> The car, today's visit and quick booking, with every service and its price.</figcaption></figure>
+        <figure><img src="work/bw-visit.webp" width="1600" height="1000" loading="lazy" alt="Three customer screens: the bookings list, a live maintenance journey with times, and a quotation to approve line by line"><figcaption><strong>Following a visit.</strong> Each step as it happens, and a quote the customer approves line by line.</figcaption></figure>
+        <figure><img src="work/bw-3d-pick.webp" width="1600" height="1000" loading="lazy" alt="Start of an inspection with BMW X3 M40i chosen in the 3D model list"><figcaption><strong>Choosing the 3D model.</strong> The inspector picks the car, here a BMW X3 M40i, and its 3D model loads.</figcaption></figure>
+        <figure><img src="work/bw-3d-ext.webp" width="1600" height="1000" loading="lazy" alt="3D model of a blue BMW X3 seen from the front corner, beside a list of its exterior parts"><figcaption><strong>Exterior look.</strong> The BMW X3 in 3D, with every outside panel ready to inspect.</figcaption></figure>
+        <figure><img src="work/bw-3d.webp" width="1600" height="1000" loading="lazy" alt="3D model of a BMW X3 with body panels coloured by paint condition and the front left door selected"><figcaption><strong>Recording a panel.</strong> Select a panel and record its paint condition. The panel takes the colour of the finding.</figcaption></figure>
+        <figure><img src="work/bw-3d-int.webp" width="1600" height="1000" loading="lazy" alt="3D model of the BMW X3 with its doors, bonnet and tailgate open, beside a list of inner parts"><figcaption><strong>Interior look.</strong> The doors, bonnet and tailgate open to reach the pillars, floors and chassis rails.</figcaption></figure>
+        <figure><img src="work/bw-report.webp" width="1600" height="1000" loading="lazy" alt="Inspection report with a result summary, three 3D pictures of the BMW X3 and a table of paint findings"><figcaption><strong>Report with the 3D model.</strong> Both sides and the open car, coloured by finding, above the condition of every part.</figcaption></figure>
+        <figure><img src="work/bw-report-ar.webp" width="1600" height="1000" loading="lazy" alt="Inspection report in Arabic listing engine parts and their condition"><figcaption><strong>Arabic report.</strong> The same report in Arabic, laid out right to left.</figcaption></figure>
+      </div>
+      <div class="shots-nav"></div>
+    </div></dialog>
+    <dialog class="lightbox shots" id="shots-pre" aria-labelledby="shots-pre-title"><div class="lightbox-body">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="shots-pre-title">PRE Group Residents App</h3>
+          <p class="lightbox-sub">From the app's App Store page</p>
+        </div>
+        <form method="dialog"><button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <div class="shots-track" role="group" aria-label="PRE Group Residents App screenshots">
+        <figure><img src="work/pre-home.webp" width="1600" height="1000" loading="lazy" alt="PRE Group app home screen with a welcome banner, beside its services screen listing two plumbing requests"><figcaption><strong>Home and services.</strong> One app for the compound, where residents also request home maintenance.</figcaption></figure>
+        <figure><img src="work/pre-bookings.webp" width="1600" height="1000" loading="lazy" alt="PRE Group app My Bookings screen with a football court booking, beside the smart home devices and services menu"><figcaption><strong>Bookings and smart home.</strong> Academies, courts and services in one list, and home controls beside them.</figcaption></figure>
+        <figure><img src="work/pre-orders.webp" width="1600" height="1000" loading="lazy" alt="PRE Group app food ordering screen showing a croissant, beside the court booking screen with tennis and football"><figcaption><strong>Food and courts.</strong> Residents order from restaurants and book a court in the same app.</figcaption></figure>
+      </div>
+      <div class="shots-nav"></div>
+    </div></dialog>
+    <dialog class="lightbox shots" id="shots-orange" aria-labelledby="shots-orange-title"><div class="lightbox-body">
+      <div class="lightbox-head">
+        <div>
+          <h3 id="shots-orange-title">Orange Pharmacies</h3>
+          <p class="lightbox-sub">The redesigned website</p>
+        </div>
+        <form method="dialog"><button class="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      </div>
+      <div class="shots-track" role="group" aria-label="Orange Pharmacies screenshots">
+        <figure><img src="work/orange-home.webp" width="1600" height="1000" loading="lazy" alt="Redesigned Orange Pharmacies home page with two pharmacists"><figcaption><strong>Home.</strong> The new look, built around the brand.</figcaption></figure>
+        <figure><img src="work/orange-branches.webp" width="1600" height="1000" loading="lazy" alt="Branch finder with search, filters and a map of pharmacies across Egypt"><figcaption><strong>Branch finder.</strong> Search by name, governorate or area, on a map.</figcaption></figure>
+        <figure><img src="work/orange-services.webp" width="1600" height="1000" loading="lazy" alt="Orange Pharmacies services page"><figcaption><strong>Services.</strong> Inner pages share one design system.</figcaption></figure>
+        <figure><img src="work/orange-arabic.webp" width="1600" height="1000" loading="lazy" alt="Orange Pharmacies home page in Arabic, laid out right to left"><figcaption><strong>Arabic.</strong> Every page has a right-to-left Arabic version.</figcaption></figure>
+      </div>
+      <div class="shots-nav"></div>
+    </div></dialog>
 
     <!-- Graduation project -->
     <div class="proj-subhead reveal" id="athleonix">
@@ -1800,14 +1964,6 @@ textarea.field-input { min-height: 160px; }
     }).observe(strip);
   }
 
-  /* ---------- PRE mockup: deterministic QR-like pattern ---------- */
-  function initQR() {
-    const grid = $('.qr-grid');
-    let s = 42, html = '';
-    for (let i = 0; i < 121; i++) { s = (s * 16807) % 2147483647; html += s % 100 < 48 ? '<i class="on"></i>' : '<i></i>'; }
-    grid.innerHTML = html;
-  }
-
   /* ---------- Project filter chips ---------- */
   function initFilters() {
     const grid = $('#more-grid'), chips = $$('.chip'), status = $('#filter-status');
@@ -1982,10 +2138,69 @@ textarea.field-input { min-height: 160px; }
   }
 
   function initLightbox() {
-    const dlg = $('#guinness');
-    $('.ach-more').addEventListener('click', () => { dlg.showModal(); document.body.classList.add('cursor-hidden'); });
-    dlg.addEventListener('close', () => document.body.classList.remove('cursor-hidden'));
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    $$('.ach-more').forEach(btn => {
+      const dlg = document.getElementById(btn.getAttribute('aria-controls'));
+      const deck = $$('.fan img', btn.closest('.glow-card')), track = $('.shots-track', dlg);
+      const name = (els, on) => els.forEach((el, i) => { el.style.viewTransitionName = on ? `shot-${i}` : ''; });
+      const show = () => {
+        dlg.showModal();
+        document.body.classList.add('cursor-hidden');
+      };
+      btn.addEventListener('click', () => {
+        sfx.menuOpen();
+        if (!deck.length || reduced || !document.startViewTransition) { show(); return; }
+        const dealt = $$('img', track).slice(0, 3);
+        dealt.forEach(img => { img.loading = 'eager'; });
+        name(deck, true);
+        document.startViewTransition(async () => {
+          name(deck, false);
+          show();
+          name(dealt, true);
+          await Promise.allSettled(dealt.map(img => img.decode()));
+        }).finished.finally(() => name(dealt, false));
+      });
+      dlg.addEventListener('close', () => { sfx.menuClose(); document.body.classList.remove('cursor-hidden'); });
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    });
+  }
+
+  function initShots() {
+    $$('.shots').forEach(dlg => {
+      const figs = $$('figure', dlg), n = figs.length, nav = $('.shots-nav', dlg);
+      const arrow = (label, d) => `<button type="button" class="shots-arrow" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+      nav.innerHTML = arrow('Previous picture', 'm15 5-7 7 7 7') + '<p class="shots-cap" aria-live="polite"></p>' + arrow('Next picture', 'm9 5 7 7-7 7');
+      const cap = $('.shots-cap', nav), [prev, next] = $$('.shots-arrow', nav);
+      let at = 0, startX = null;
+      const paint = () => {
+        cap.innerHTML = `${$('figcaption', figs[at]).innerHTML} <span class="shots-count">${at + 1} / ${n}</span>`;
+        figs.forEach((fig, i) => {
+          const depth = (i - at + n) % n;
+          fig.inert = depth > 0;
+          fig.style.zIndex = n - depth;
+          fig.style.setProperty('--k', Math.min(depth, 3));
+          fig.classList.toggle('is-dealt', n > 4 && depth === n - 1);
+          fig.classList.toggle('is-under', depth > 3);
+        });
+      };
+      const go = i => { at = (i + n) % n; sfx.chip(at); paint(); };
+      paint();
+      prev.addEventListener('click', () => go(at - 1));
+      next.addEventListener('click', () => go(at + 1));
+      dlg.addEventListener('dragstart', e => e.preventDefault());
+      dlg.addEventListener('pointerdown', e => { startX = e.button === 0 && e.target.closest('.shots-track') ? e.clientX : null; });
+      dlg.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const moved = e.clientX - startX;
+        startX = null;
+        if (Math.abs(moved) > 40) go(at + (moved < 0 ? 1 : -1));
+        else if (e.target.matches('.shots-track img')) go(at + 1);
+      });
+      dlg.addEventListener('close', () => { at = 0; paint(); });
+      dlg.addEventListener('keydown', e => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (step) { e.preventDefault(); go(at + step); }
+      });
+    });
   }
 
   function init() {
@@ -1999,7 +2214,6 @@ textarea.field-input { min-height: 160px; }
     initOdometers();
     initHeroCanvas();
     initMarquee();
-    initQR();
     initFilters();
     initPointerEffects();
     initRipple();
@@ -2008,6 +2222,7 @@ textarea.field-input { min-height: 160px; }
     initToTop();
     initSound();
     initLightbox();
+    initShots();
   }
 
   init();
